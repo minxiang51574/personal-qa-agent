@@ -1,0 +1,22 @@
+services:
+  db:
+    # Docker Hub 直连常超时，默认走 DaoCloud 镜像加速；需要官方源时可改回 pgvector/pgvector:pg16
+    image: docker.m.daocloud.io/pgvector/pgvector:pg16
+    container_name: personal-qa-agent-db
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: personal_qa_agent
+    volumes:
+      - personal_qa_agent_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d personal_qa_agent"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  personal_qa_agent_pgdata:
