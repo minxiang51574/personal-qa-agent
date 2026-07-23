@@ -3,6 +3,7 @@ import { requireAdmin } from "@/lib/auth";
 import { jsonError, jsonOk, unauthorized } from "@/lib/api";
 import { prisma } from "@/lib/db";
 import { knowledgeUpdateSchema } from "@/lib/knowledge";
+import { reindexPublicKnowledge } from "@/lib/rag/reindex";
 
 type RouteContext = {
   params: Promise<{ id: string }>;
@@ -37,7 +38,9 @@ export async function PUT(request: Request, context: RouteContext) {
       where: { id },
       data: body,
     });
-    return jsonOk({ item });
+
+    const reindex = await reindexPublicKnowledge();
+    return jsonOk({ item, reindex });
   } catch (error) {
     if (error instanceof z.ZodError) {
       return jsonError(error.issues.map((i) => i.message).join("; "), 400);
@@ -56,8 +59,10 @@ export async function DELETE(_request: Request, context: RouteContext) {
   if (!existing) return jsonError("Knowledge item not found", 404);
 
   await prisma.knowledgeItem.delete({ where: { id } });
+  const reindex = await reindexPublicKnowledge();
   return jsonOk({
     ok: true,
-    message: "Deleted. Please reindex so search reflects the change.",
+    message: "已删除，并已自动重新索引。",
+    reindex,
   });
 }

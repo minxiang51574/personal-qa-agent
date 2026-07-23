@@ -146,7 +146,7 @@ export function ChatPanel() {
         {isEmpty ? (
           <section className="flex min-h-full flex-1 flex-col items-center justify-center gap-6 pb-8 text-center">
             <div className="space-y-3">
-              <p className="text-sm text-[var(--muted)]">{profile.productName}</p>
+              {/* <p className="text-sm text-[var(--muted)]">{profile.productName}</p> */}
               <h1 className="text-[28px] font-semibold tracking-tight text-[#1f2329] sm:text-[32px]">
                 {profile.greeting}
               </h1>

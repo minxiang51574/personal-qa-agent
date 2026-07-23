@@ -10,6 +10,7 @@ export {
   retrieveChunks,
 } from "@/lib/rag/retriever";
 export { reindexPublicKnowledge } from "@/lib/rag/reindex";
+export { splitMarkdownDocument } from "@/lib/rag/md-split";
 export {
   REFUSAL_TEXT,
   SYSTEM_PROMPT,

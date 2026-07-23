@@ -43,13 +43,10 @@ export default function EditKnowledgePage() {
       {error ? <p className="text-sm text-red-600">{error}</p> : null}
       {item ? (
         <KnowledgeForm
-          submitLabel="保存"
+          submitLabel="保存并自动索引"
           initial={{
             title: item.title,
-            type: item.type,
             body: item.body,
-            tagsText: item.tags.join(", "),
-            isPublic: item.isPublic,
           }}
           onSubmit={async (value) => {
             await updateKnowledge(item.id, value);

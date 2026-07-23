@@ -8,15 +8,11 @@ export const knowledgeTypeSchema = z.enum([
   "other",
 ]);
 
-export const knowledgeCreateSchema = z.object({
-  title: z.string().trim().min(1).max(200),
-  type: knowledgeTypeSchema,
-  body: z.string().trim().min(1),
-  tags: z.array(z.string().trim().min(1)).default([]),
-  isPublic: z.boolean().default(true),
+/** 后台编辑仅暴露标题与正文；类型/公开由系统默认。 */
+export const knowledgeUpdateSchema = z.object({
+  title: z.string().trim().min(1).max(200).optional(),
+  body: z.string().trim().min(1).optional(),
+  tags: z.array(z.string().trim().min(1)).optional(),
 });
 
-export const knowledgeUpdateSchema = knowledgeCreateSchema.partial();
-
-export type KnowledgeCreateInput = z.infer<typeof knowledgeCreateSchema>;
 export type KnowledgeUpdateInput = z.infer<typeof knowledgeUpdateSchema>;
