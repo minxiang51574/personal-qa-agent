@@ -21,6 +21,7 @@
 | [docs/requirements.md](./docs/requirements.md) | 需求文档 | 已验收 |
 | [docs/technical-design.md](./docs/technical-design.md) | 技术文档 | 已验收 |
 | [docs/deploy-vercel-neon.md](./docs/deploy-vercel-neon.md) | 生产发布步骤（Vercel + Neon） | 可照做 |
+| [docs/resume-and-interview.md](./docs/resume-and-interview.md) | 简历包装与面试介绍 | 可参考 |
 
 ## 环境要求
 

@@ -16,6 +16,7 @@ export function ChatPanel() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [busy, setBusy] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
+  const isEmpty = messages.length === 0;
 
   const sendQuestion = async (text: string) => {
     const question = text.trim();
@@ -128,34 +129,44 @@ export function ChatPanel() {
   };
 
   return (
-    <div className="mx-auto flex min-h-screen w-full max-w-3xl flex-col gap-6 px-4 py-8 sm:px-6 sm:py-10">
-      <header className="space-y-3">
-        <p className="text-sm tracking-wide text-zinc-500">personal-qa-agent</p>
-        <h1 className="text-3xl font-semibold tracking-tight text-zinc-900">
-          {profile.name}
-        </h1>
-        <p className="text-base text-zinc-600">{profile.headline}</p>
-        <p className="text-sm leading-7 text-zinc-600">{profile.summary}</p>
+    <div className="flex h-dvh flex-col overflow-hidden bg-[var(--background)]">
+      <header className="flex h-14 shrink-0 items-center justify-between px-4 sm:px-6">
+        <div className="w-16" />
+        {/* <div className="flex w-16 justify-end">
+          <a
+            href="/admin/login"
+            className="rounded-full px-2 py-1 text-xs text-[var(--muted)] transition hover:bg-black/5 hover:text-[#1f2329]"
+          >
+            管理
+          </a>
+        </div> */}
       </header>
 
-      <section className="space-y-3">
-        <h2 className="text-sm font-medium text-zinc-700">推荐问题</h2>
-        <SuggestedQuestions disabled={busy} onSelect={sendQuestion} />
-      </section>
+      <main className="mx-auto flex min-h-0 w-full max-w-4xl flex-1 flex-col overflow-y-auto px-4 pt-2 sm:px-6">
+        {isEmpty ? (
+          <section className="flex min-h-full flex-1 flex-col items-center justify-center gap-6 pb-8 text-center">
+            <div className="space-y-3">
+              <p className="text-sm text-[var(--muted)]">{profile.productName}</p>
+              <h1 className="text-[28px] font-semibold tracking-tight text-[#1f2329] sm:text-[32px]">
+                {profile.greeting}
+              </h1>
+              <p className="mx-auto max-w-xl text-sm leading-6 text-[var(--muted)]">
+                {profile.summary}
+              </p>
+            </div>
+            <SuggestedQuestions disabled={busy} onSelect={sendQuestion} />
+          </section>
+        ) : (
+          <section className="py-4 pb-6">
+            <MessageList messages={messages} />
+          </section>
+        )}
+      </main>
 
-      <section className="min-h-[280px] flex-1">
-        <MessageList messages={messages} />
-      </section>
-
-      <section className="sticky bottom-0 -mx-4 border-t border-zinc-200 bg-zinc-50/95 px-4 py-4 backdrop-blur sm:-mx-6 sm:px-6">
-        <ChatInput disabled={busy} onSend={sendQuestion} />
-        <p className="mt-2 text-xs text-zinc-500">
-          回答基于公开知识库检索；若资料不足会明确说明，而不是编造经历。
-          {" · "}
-          <a href="/admin/login" className="underline hover:text-zinc-800">
-            管理后台
-          </a>
-        </p>
+      <section className="shrink-0 bg-[var(--background)] pb-5 pt-2">
+        <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
+          <ChatInput disabled={busy} onSend={sendQuestion} />
+        </div>
       </section>
     </div>
   );

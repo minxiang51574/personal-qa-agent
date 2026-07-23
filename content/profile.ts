@@ -1,6 +1,6 @@
 export const profile = {
-  name: "Minxiang",
-  headline: "前端转全栈 · 个人问答 Agent",
+  // productName: "面试问答助手",
+  greeting: "有什么想了解的吗？",
   summary:
-    "你好，我是面向招聘方的个人数字分身。你可以问我的项目经历、技术栈、转全栈动机等问题；回答会基于我的公开知识库。",
+    "基于候选人公开知识库回答项目经历、技术栈与能力相关问题；资料不足时会明确说明，而不会编造。",
 } as const;
